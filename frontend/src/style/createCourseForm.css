@@ -1,0 +1,460 @@
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.course-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 55, 0.48);
+  backdrop-filter: blur(5px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  z-index: 1000;
+
+  animation: overlayFade 0.2s ease;
+}
+
+/* =========================================
+   MODAL CONTAINER
+========================================= */
+
+.course-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+
+  box-shadow: 0 20px 60px rgba(25, 40, 80, 0.2);
+
+  animation: modalAppear 0.25s ease-out;
+  scrollbar-width: thin;
+  scrollbar-color: #dce2ef transparent;
+}
+
+/* Scrollbar */
+
+.course-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.course-modal::-webkit-scrollbar-thumb {
+  background: #dce2ef;
+  border-radius: 10px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.course-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 30px;
+}
+
+.modal-eyebrow {
+  color: #526df5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.course-modal-header h2 {
+  font-size: 27px;
+  font-weight: 750;
+  color: #192238;
+
+  margin: 9px 0;
+}
+
+.course-modal-header p {
+  color: #8994aa;
+  font-size: 14px;
+  line-height: 1.5;
+
+  margin: 0;
+}
+
+/* Close Button */
+
+.modal-close {
+  border: none;
+  background: #f2f4fa;
+
+  color: #64708a;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  font-size: 25px;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modal-close:hover {
+  background: #e8ebf5;
+  color: #192238;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.form-section-title,
+.lesson-section-header h3 {
+  color: #192238;
+  font-size: 17px;
+  font-weight: 700;
+
+  margin: 0 0 20px;
+}
+
+/* =========================================
+   FORM GROUPS
+========================================= */
+
+.course-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-bottom: 22px;
+}
+
+.course-form-group label {
+  color: #29334a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* Inputs */
+
+.course-form-group input,
+.course-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px 15px;
+
+  border: 1px solid #dce2ef;
+  border-radius: 10px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+  color: #192238;
+
+  background: #ffffff;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.course-form-group input {
+  height: 48px;
+}
+
+.course-form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Input Placeholder */
+
+.course-form-group input::placeholder,
+.course-form-group textarea::placeholder {
+  color: #aab2c3;
+}
+
+/* Input Focus */
+
+.course-form-group input:focus,
+.course-form-group textarea:focus {
+  border-color: #526df5;
+  box-shadow: 0 0 0 3px rgba(82, 109, 245, 0.1);
+}
+
+/* =========================================
+   LESSON SECTION
+========================================= */
+
+.lesson-section {
+  margin-top: 30px;
+}
+
+.lesson-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.lesson-section-header h3 {
+  margin: 0;
+}
+
+/* Lesson Count Badge */
+
+.lesson-section-header span {
+  background: #eef0ff;
+  color: #526df5;
+
+  padding: 7px 13px;
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   INDIVIDUAL LESSON CARD
+========================================= */
+
+.lesson-card {
+  border: 1px solid #e1e6f1;
+  border-radius: 13px;
+
+  padding: 20px;
+  margin-bottom: 16px;
+
+  background: #fcfcff;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lesson-card:hover {
+  border-color: #cbd4f5;
+  box-shadow: 0 4px 14px rgba(30, 50, 100, 0.04);
+}
+
+/* Lesson Header */
+
+.lesson-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.lesson-card-header h4 {
+  color: #29334a;
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Remove Lesson */
+
+.remove-lesson {
+  background: transparent;
+  border: none;
+
+  color: #dc5353;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.remove-lesson:hover {
+  color: #b42323;
+  text-decoration: underline;
+}
+
+/* =========================================
+   ADD LESSON BUTTON
+========================================= */
+
+.add-lesson-btn {
+  width: 100%;
+
+  padding: 14px;
+
+  border: 1px dashed #526df5;
+  border-radius: 10px;
+
+  background: #f8f9ff;
+  color: #526df5;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.add-lesson-btn:hover {
+  background: #eef0ff;
+  border-color: #405be5;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.course-form-error {
+  color: #dc3545;
+  background: #fff1f1;
+
+  border: 1px solid #ffd5d5;
+  border-radius: 8px;
+
+  padding: 11px 13px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  margin: 12px 0;
+}
+
+/* =========================================
+   MODAL FOOTER ACTIONS
+========================================= */
+
+.course-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+
+  border-top: 1px solid #edf0f6;
+}
+
+/* Common Button Styles */
+
+.course-cancel-btn,
+.course-submit-btn {
+  border: none;
+  border-radius: 10px;
+
+  padding: 13px 20px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* Cancel */
+
+.course-cancel-btn {
+  background: #f1f3f9;
+  color: #65718a;
+}
+
+.course-cancel-btn:hover {
+  background: #e6e9f2;
+}
+
+/* Create Course */
+
+.course-submit-btn {
+  background: #526df5;
+  color: #ffffff;
+
+  box-shadow: 0 5px 14px rgba(82, 109, 245, 0.2);
+}
+
+.course-submit-btn:hover {
+  background: #405be5;
+  transform: translateY(-1px);
+}
+
+/* Disabled */
+
+.course-cancel-btn:disabled,
+.course-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .course-modal-overlay {
+    padding: 12px;
+  }
+
+  .course-modal {
+    padding: 24px 20px;
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  .course-modal-header h2 {
+    font-size: 23px;
+  }
+
+  .course-modal-header p {
+    font-size: 13px;
+  }
+
+  .lesson-card {
+    padding: 15px;
+  }
+
+  .course-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .course-modal-actions button {
+    width: 100%;
+  }
+}
