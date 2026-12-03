@@ -128,7 +128,7 @@ export const resolver = {
         const newLesson = await Lesson.create({
           lesson_number: lesson.lesson_number,
           lesson_title: lesson.lesson_title,
-          course_id: course._id,
+          course:course._id,
         });
 
         course.lessons.push(newLesson._id);
@@ -139,6 +139,8 @@ export const resolver = {
     },
     async mark_lesson_completed(_, { courseId, lesson_number }, { user }) {
       try {
+        console.log(courseId)
+        console.log(lesson_number)
         const course = await Course.findOne({
           course_id: courseId,
         });

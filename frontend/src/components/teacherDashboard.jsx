@@ -8,6 +8,7 @@ import AddLessonModal from "./addLessonModal.jsx";
 import CourseDetailsModal from "./courseDetailModal.jsx";
 import { LOG_OUT } from "../../graphQL/mutation/logout.js";
 import {useNavigate} from 'react-router-dom'
+import { useApolloClient } from "@apollo/client/react";
 
 
 function TeacherDashboard() {
@@ -15,6 +16,7 @@ function TeacherDashboard() {
   const [showLessonModal, setShowLessonModal] = useState(false);
   const [selectedCourseId, setSelectedCourseId] = useState(null);
   const navigate=useNavigate()
+  const client=useApolloClient()
 
 
   const {
@@ -46,6 +48,7 @@ function TeacherDashboard() {
 
   const handleLogOut=async()=>{
     await useLogOut()
+    await client.clearStore();
     navigate('/login')
   }
   

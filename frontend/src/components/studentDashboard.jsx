@@ -9,11 +9,13 @@ import { useState } from "react";
 import { MARK_LESSON_COMPLETED } from "../../graphQL/mutation/markLessonComplete.js";
 import { LOG_OUT } from "../../graphQL/mutation/logout.js";
 import { useNavigate } from "react-router-dom";
+import { useApolloClient } from "@apollo/client/react";
 
 function StudentDashboard() {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [selectedEnrollCourse, setSelectedEnrollCourse] = useState(null);
   const navigate=useNavigate()
+  const client=useApolloClient()
 
   const [markLessonCompleted, { loading: markLessonLoad }] = useMutation(
     MARK_LESSON_COMPLETED,
@@ -96,6 +98,7 @@ function StudentDashboard() {
   const handleLogOut=async()=>{
     try{
       await useLogOut()
+      await client.clearStore();
       navigate('/login')
 
     }catch(err){
